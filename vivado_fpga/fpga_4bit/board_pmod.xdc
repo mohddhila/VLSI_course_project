@@ -1,8 +1,7 @@
-## 100 MHz clock
+## Boolean board - adder with outputs on PMOD header
 set_property -dict {PACKAGE_PIN F14 IOSTANDARD LVCMOS33} [get_ports clk]
 create_clock -period 10.000 -name sys_clk [get_ports clk]
 
-## Switches: sw[7:0] = A, sw[15:8] = B
 set_property -dict {PACKAGE_PIN V2 IOSTANDARD LVCMOS33} [get_ports {sw[0]}]
 set_property -dict {PACKAGE_PIN U2 IOSTANDARD LVCMOS33} [get_ports {sw[1]}]
 set_property -dict {PACKAGE_PIN U1 IOSTANDARD LVCMOS33} [get_ports {sw[2]}]
@@ -19,14 +18,10 @@ set_property -dict {PACKAGE_PIN M1 IOSTANDARD LVCMOS33} [get_ports {sw[12]}]
 set_property -dict {PACKAGE_PIN L1 IOSTANDARD LVCMOS33} [get_ports {sw[13]}]
 set_property -dict {PACKAGE_PIN K2 IOSTANDARD LVCMOS33} [get_ports {sw[14]}]
 set_property -dict {PACKAGE_PIN K1 IOSTANDARD LVCMOS33} [get_ports {sw[15]}]
-
-## Buttons: btn[0] = cin, btn[1] = SIMD_MODE
 set_property -dict {PACKAGE_PIN J2 IOSTANDARD LVCMOS33} [get_ports {btn[0]}]
 set_property -dict {PACKAGE_PIN J5 IOSTANDARD LVCMOS33} [get_ports {btn[1]}]
 set_property -dict {PACKAGE_PIN H2 IOSTANDARD LVCMOS33} [get_ports {btn[2]}]
 set_property -dict {PACKAGE_PIN J1 IOSTANDARD LVCMOS33} [get_ports {btn[3]}]
-
-## LEDs: led[7:0] = sum, led[8] = cout, led[9] = cout_lo, led[14] = cin, led[15] = mode
 set_property -dict {PACKAGE_PIN G1 IOSTANDARD LVCMOS33} [get_ports {led[0]}]
 set_property -dict {PACKAGE_PIN G2 IOSTANDARD LVCMOS33} [get_ports {led[1]}]
 set_property -dict {PACKAGE_PIN F1 IOSTANDARD LVCMOS33} [get_ports {led[2]}]
@@ -44,8 +39,12 @@ set_property -dict {PACKAGE_PIN A3 IOSTANDARD LVCMOS33} [get_ports {led[13]}]
 set_property -dict {PACKAGE_PIN B4 IOSTANDARD LVCMOS33} [get_ports {led[14]}]
 set_property -dict {PACKAGE_PIN A4 IOSTANDARD LVCMOS33} [get_ports {led[15]}]
 
-## Scope outputs on the 4 servo connectors (SIG pin of each)
-set_property -dict {PACKAGE_PIN M14 IOSTANDARD LVCMOS33} [get_ports {scope[0]}]
-set_property -dict {PACKAGE_PIN M16 IOSTANDARD LVCMOS33} [get_ports {scope[1]}]
-set_property -dict {PACKAGE_PIN L15 IOSTANDARD LVCMOS33} [get_ports {scope[2]}]
-set_property -dict {PACKAGE_PIN L16 IOSTANDARD LVCMOS33} [get_ports {scope[3]}]
+## PMOD outputs (to DSO)
+set_property -dict {PACKAGE_PIN T6 IOSTANDARD LVCMOS33 DRIVE 12 SLEW FAST} [get_ports {pmod[0]}]
+set_property -dict {PACKAGE_PIN T5 IOSTANDARD LVCMOS33 DRIVE 12 SLEW FAST} [get_ports {pmod[1]}]
+set_property -dict {PACKAGE_PIN T4 IOSTANDARD LVCMOS33 DRIVE 12 SLEW FAST} [get_ports {pmod[2]}]
+set_property -dict {PACKAGE_PIN R7 IOSTANDARD LVCMOS33 DRIVE 12 SLEW FAST} [get_ports {pmod[3]}]
+
+## switches/buttons are static, no timing needed on I/O
+set_false_path -from [get_ports {sw[*] btn[*]}]
+set_false_path -to [get_ports {led[*] pmod[*]}]

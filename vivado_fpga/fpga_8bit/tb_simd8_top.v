@@ -1,18 +1,18 @@
 `timescale 1ns/1ps
-// testbench for simd8_top (A = sw[7:0], B = sw[15:8], cin = btn[0], simd_mode = btn[1])
+// testbench for simd8_top in LED mode: A = sw[7:0], B = sw[15:8], cin = btn[0]
+// (on the board SIMD_MODE and LED mode are toggled by BTN1/BTN3; here they are forced)
 // mode 0: one 8-bit add,  mode 1: two 4-bit adds (no carry from bit 3 to bit 4)
 module tb_simd8_top;
     reg clk = 0;
     reg [15:0] sw = 0;
     reg [3:0] btn = 0;
     wire [15:0] led;
-    wire [3:0] scope;
+    wire [3:0] pmod;
 
     wire [7:0] A = sw[7:0];
     wire [7:0] B = sw[15:8];
     wire cin = btn[0];
-    wire mode = btn[1];
-    wire [7:0] sum = led[7:0];
+        wire [7:0] sum = led[7:0];
     wire cout = led[8];
     wire cout_lo = led[9];
 
@@ -20,13 +20,14 @@ module tb_simd8_top;
     reg [4:0] lo, hi;
     integer errors = 0;
 
-    simd8_top dut (.clk(clk), .sw(sw), .btn(btn), .led(led), .scope(scope));
+    simd8_top dut (.clk(clk), .sw(sw), .btn(btn), .led(led), .pmod(pmod));
 
     always #5 clk = ~clk;   // 100 MHz
 
     task apply(input [7:0] a, input [7:0] b, input c, input m);
         begin
-            sw[7:0] = a; sw[15:8] = b; btn[0] = c; btn[1] = m;
+            sw[7:0] = a; sw[15:8] = b; btn[0] = c;
+            force dut.simd_mode = m;
             repeat (4) @(posedge clk);
             #1;
             if (m == 0)
@@ -44,6 +45,7 @@ module tb_simd8_top;
     endtask
 
     initial begin
+        force dut.led_mode = 1;
         // mode 0: 8-bit adder
         apply(8'h00, 8'h00, 0, 0);
         apply(8'h0F, 8'h01, 0, 0);   // carry goes from the low half into the high half

@@ -1,11 +1,11 @@
 `timescale 1ns/1ps
-// testbench for cla4_top (A = sw[3:0], B = sw[7:4], cin = btn[0])
+// testbench for cla4_top in LED mode (SW15 = 1): A = sw[3:0], B = sw[7:4], cin = btn[0]
 module tb_cla4_top;
     reg clk = 0;
-    reg [15:0] sw = 0;
+    reg [15:0] sw = 16'h8000;   // SW15 up: cin comes from BTN0
     reg [3:0] btn = 0;
     wire [15:0] led;
-    wire [3:0] scope;
+    wire [3:0] pmod;
 
     wire [3:0] A = sw[3:0];
     wire [3:0] B = sw[7:4];
@@ -15,7 +15,7 @@ module tb_cla4_top;
 
     integer errors = 0;
 
-    cla4_top dut (.clk(clk), .sw(sw), .btn(btn), .led(led), .scope(scope));
+    cla4_top dut (.clk(clk), .sw(sw), .btn(btn), .led(led), .pmod(pmod));
 
     always #5 clk = ~clk;   // 100 MHz
 

@@ -1,0 +1,23 @@
+* sum cell: s = cb when p=1, s = not(cb) when p=0
+.include TSMC_180nm.txt
+.include cells.lib
+Vdd vdd gnd 1.8
+Vp  pin gnd pulse(0 1.8 2n 50p 50p 1.95n 4n)
+Vc  cin gnd pulse(0 1.8 1n 50p 50p 0.95n 2n)
+Xd1 pin pb inv
+Xd2 pb  p  inv
+Xd3 cin cx inv
+Xd4 cx  cb inv
+Xs cb p pb s sumcell
+Xl s l inv
+.tran 2p 4n
+.meas tran s_p0_cb0 find v(s) at=0.9n
+.meas tran s_p0_cb1 find v(s) at=1.9n
+.meas tran s_p1_cb0 find v(s) at=2.9n
+.meas tran s_p1_cb1 find v(s) at=3.9n
+.control
+run
+set curplottitle=Mohammad-2025112002-PartI-item3-Sum
+plot v(p) v(cb)+2 v(s)+4
+.endc
+.end

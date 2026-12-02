@@ -1,0 +1,47 @@
+* 8-bit average power, 10 cycles at 1190 ps
+.include TSMC_180nm.txt
+.include simd8_post.sp
+.include base8_post.sp
+Vddb vddb 0 1.8
+Vdds0 vdds0 0 1.8
+Vdds1 vdds1 0 1.8
+Vm0 m0 0 0
+Vm1 m1 0 1.8
+Xbase a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin s0_b s1_b s2_b s3_b s4_b s5_b s6_b s7_b cout_b c4b0_b cin1_b c8b_b gnd vddb base8
+Xs0 a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin m0 s0_m0 s1_m0 s2_m0 s3_m0 s4_m0 s5_m0 s6_m0 s7_m0 cout_m0 cout0_m0 c4b0_m0 cin1_m0 c8b_m0 gnd vdds0 simd8
+Xs1 a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin m1 s0_m1 s1_m1 s2_m1 s3_m1 s4_m1 s5_m1 s6_m1 s7_m1 cout_m1 cout0_m1 c4b0_m1 cin1_m1 c8b_m1 gnd vdds1 simd8
+Va0 a0 0 PWL(0 0 7.44n 0 7.48n 1.8 8.63n 1.8 8.67n 0)
+Vb0 b0 0 PWL(0 1.8 3.87n 1.8 3.91n 0 5.06n 0 5.1n 1.8 6.25n 1.8 6.29n 0 7.44n 0 7.48n 1.8)
+Va1 a1 0 PWL(0 1.8 2.68n 1.8 2.72n 0 6.25n 0 6.29n 1.8 7.44n 1.8 7.48n 0 11.01n 0 11.05n 1.8 12.2n 1.8 12.24n 0)
+Vb1 b1 0 PWL(0 1.8 2.68n 1.8 2.72n 0 3.87n 0 3.91n 1.8 6.25n 1.8 6.29n 0 7.44n 0 7.48n 1.8 12.2n 1.8 12.24n 0)
+Va2 a2 0 PWL(0 0 1.49n 0 1.53n 1.8 2.68n 1.8 2.72n 0 5.06n 0 5.1n 1.8 9.82n 1.8 9.86n 0 12.2n 0 12.24n 1.8 13.39n 1.8 13.43n 0)
+Vb2 b2 0 PWL(0 1.8 2.68n 1.8 2.72n 0 3.87n 0 3.91n 1.8 6.25n 1.8 6.29n 0 7.44n 0 7.48n 1.8 9.82n 1.8 9.86n 0 12.2n 0 12.24n 1.8)
+Va3 a3 0 PWL(0 0 1.49n 0 1.53n 1.8 2.68n 1.8 2.72n 0 6.25n 0 6.29n 1.8 8.63n 1.8 8.67n 0)
+Vb3 b3 0 PWL(0 0 1.49n 0 1.53n 1.8 6.25n 1.8 6.29n 0 11.01n 0 11.05n 1.8 12.2n 1.8 12.24n 0)
+Va4 a4 0 PWL(0 0 2.68n 0 2.72n 1.8 6.25n 1.8 6.29n 0 7.44n 0 7.48n 1.8 8.63n 1.8 8.67n 0 12.2n 0 12.24n 1.8 13.39n 1.8 13.43n 0)
+Vb4 b4 0 PWL(0 1.8 7.44n 1.8 7.48n 0 12.2n 0 12.24n 1.8 13.39n 1.8 13.43n 0)
+Va5 a5 0 PWL(0 0 1.49n 0 1.53n 1.8 2.68n 1.8 2.72n 0 3.87n 0 3.91n 1.8 7.44n 1.8 7.48n 0 8.63n 0 8.67n 1.8 9.82n 1.8 9.86n 0 13.39n 0 13.43n 1.8)
+Vb5 b5 0 PWL(0 1.8 6.25n 1.8 6.29n 0 11.01n 0 11.05n 1.8 12.2n 1.8 12.24n 0 13.39n 0 13.43n 1.8)
+Va6 a6 0 PWL(0 0 1.49n 0 1.53n 1.8 5.06n 1.8 5.1n 0 6.25n 0 6.29n 1.8 8.63n 1.8 8.67n 0 9.82n 0 9.86n 1.8 11.01n 1.8 11.05n 0 12.2n 0 12.24n 1.8 13.39n 1.8 13.43n 0)
+Vb6 b6 0 PWL(0 0 1.49n 0 1.53n 1.8 2.68n 1.8 2.72n 0 3.87n 0 3.91n 1.8)
+Va7 a7 0 PWL(0 1.8 2.68n 1.8 2.72n 0 3.87n 0 3.91n 1.8 5.06n 1.8 5.1n 0 13.39n 0 13.43n 1.8)
+Vb7 b7 0 PWL(0 1.8 1.49n 1.8 1.53n 0 6.25n 0 6.29n 1.8 8.63n 1.8 8.67n 0)
+Vc cin 0 PWL(0 0 2.68n 0 2.72n 1.8 5.06n 1.8 5.1n 0 6.25n 0 6.29n 1.8 7.44n 1.8 7.48n 0 8.63n 0 8.67n 1.8 9.82n 1.8 9.86n 0 12.2n 0 12.24n 1.8 13.39n 1.8 13.43n 0)
+.tran 2p 14.58n
+.control
+run
+meas tran i_base AVG i(Vddb) FROM=1.49n TO=13.39n
+let P_base = -1.8*i_base
+print P_base
+meas tran i_simd_mode0 AVG i(Vdds0) FROM=1.49n TO=13.39n
+let P_simd_mode0 = -1.8*i_simd_mode0
+print P_simd_mode0
+meas tran i_simd_mode1 AVG i(Vdds1) FROM=1.49n TO=13.39n
+let P_simd_mode1 = -1.8*i_simd_mode1
+print P_simd_mode1
+let power_penalty_pct = (P_simd_mode0-P_base)/P_base*100
+print power_penalty_pct
+set curplottitle="Mohammad-2025112002-PartII-Q4b-power-post-layout"
+plot -i(Vddb) -i(Vdds0) -i(Vdds1)
+.endc
+.end

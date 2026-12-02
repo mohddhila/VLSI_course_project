@@ -1,0 +1,28 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Sun Nov 15 10:36:56 2026
+[*]
+[dumpfile] "/home/lightshadow/Desktop/Course_project_VLSI/verilog/4-bit CLA/codes/tb_cla4_reg.vcd"
+[dumpfile_mtime] "Fri Nov 13 12:41:40 2026"
+[dumpfile_size] 11232
+[savefile] "/home/lightshadow/Desktop/Course_project_VLSI/verilog/4-bit CLA/codes/4bit.gtkw"
+[timestart] 0
+[size] 1464 868
+[pos] -27 -24
+*-17.467529 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 278
+[signals_width] 94
+[sst_expanded] 1
+[sst_vpaned_height] 250
+@25
+tb_cla4_reg.a[3:0]
+@24
+tb_cla4_reg.b[3:0]
+@28
+tb_cla4_reg.cin
+@24
+tb_cla4_reg.sum[3:0]
+@28
+tb_cla4_reg.cout
+[pattern_trace] 1
+[pattern_trace] 0

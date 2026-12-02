@@ -1,0 +1,44 @@
+* 8-bit delay penalty, A=0xFF B=0x00, cin 1->0, cin -> S7
+.include TSMC_180nm.txt
+.include simd8_post.sp
+.include base8_post.sp
+Vdd vdd 0 1.8
+Vm0 m0 0 0
+Vm1 m1 0 1.8
+Xbase a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin s0_b s1_b s2_b s3_b s4_b s5_b s6_b s7_b cout_b c4b0_b cin1_b c8b_b gnd vdd base8
+Xs0 a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin m0 s0_m0 s1_m0 s2_m0 s3_m0 s4_m0 s5_m0 s6_m0 s7_m0 cout_m0 cout0_m0 c4b0_m0 cin1_m0 c8b_m0 gnd vdd simd8
+Xs1 a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin m1 s0_m1 s1_m1 s2_m1 s3_m1 s4_m1 s5_m1 s6_m1 s7_m1 cout_m1 cout0_m1 c4b0_m1 cin1_m1 c8b_m1 gnd vdd simd8
+Va0 a0 0 PWL(0 1.8)
+Vb0 b0 0 PWL(0 0)
+Va1 a1 0 PWL(0 1.8)
+Vb1 b1 0 PWL(0 0)
+Va2 a2 0 PWL(0 1.8)
+Vb2 b2 0 PWL(0 0)
+Va3 a3 0 PWL(0 1.8)
+Vb3 b3 0 PWL(0 0)
+Va4 a4 0 PWL(0 1.8)
+Vb4 b4 0 PWL(0 0)
+Va5 a5 0 PWL(0 1.8)
+Vb5 b5 0 PWL(0 0)
+Va6 a6 0 PWL(0 1.8)
+Vb6 b6 0 PWL(0 0)
+Va7 a7 0 PWL(0 1.8)
+Vb7 b7 0 PWL(0 0)
+Vc cin 0 PWL(0 1.8 4.3n 1.8 4.34n 0)
+.tran 2p 6.2n
+.control
+run
+meas tran base_S7 TRIG v(cin) VAL=0.9 TD=4.25n CROSS=1 TARG v(s7_b) VAL=0.9 TD=4.3n CROSS=LAST
+meas tran base_S3 TRIG v(cin) VAL=0.9 TD=4.25n CROSS=1 TARG v(s3_b) VAL=0.9 TD=4.3n CROSS=LAST
+meas tran simd_mode0_S7 TRIG v(cin) VAL=0.9 TD=4.25n CROSS=1 TARG v(s7_m0) VAL=0.9 TD=4.3n CROSS=LAST
+meas tran simd_mode0_S3 TRIG v(cin) VAL=0.9 TD=4.25n CROSS=1 TARG v(s3_m0) VAL=0.9 TD=4.3n CROSS=LAST
+meas tran simd_mode1_S7 TRIG v(cin) VAL=0.9 TD=4.25n CROSS=1 TARG v(s7_m1) VAL=0.9 TD=4.3n CROSS=LAST
+meas tran simd_mode1_S3 TRIG v(cin) VAL=0.9 TD=4.25n CROSS=1 TARG v(s3_m1) VAL=0.9 TD=4.3n CROSS=LAST
+let penalty_ps = (simd_mode0_S7-base_S7)*1e12
+print penalty_ps
+let penalty_pct = (simd_mode0_S7-base_S7)/base_S7*100
+print penalty_pct
+set curplottitle="Mohammad-2025112002-PartII-Q4a-cin1to0-post-layout"
+plot v(cin)+6 v(s7_b)+4 v(s7_m0)+2 v(s7_m1) xlimit 4.20n 5.20n
+.endc
+.end

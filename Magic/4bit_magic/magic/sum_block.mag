@@ -1,0 +1,114 @@
+magic
+tech scmos
+timestamp 1794657258
+<< nwell >>
+rect 0 78 200 150
+<< pwell >>
+rect 0 -3 200 78
+<< metal1 >>
+rect 0 141 200 147
+rect 0 0 200 6
+<< m3contact >>
+rect 3 154 8 159
+rect 12 154 17 159
+rect 25 154 30 159
+rect 34 154 39 159
+rect 53 154 58 159
+rect 62 154 67 159
+rect 75 154 80 159
+rect 84 154 89 159
+rect 103 154 108 159
+rect 112 154 117 159
+rect 125 154 130 159
+rect 134 154 139 159
+rect 153 154 158 159
+rect 162 154 167 159
+rect 175 154 180 159
+rect 184 154 189 159
+rect 3 67 8 72
+rect 53 67 58 72
+rect 103 67 108 72
+rect 153 67 158 72
+rect 12 58 17 63
+rect 62 58 67 63
+rect 112 58 117 63
+rect 162 58 167 63
+rect 34 49 39 54
+rect 84 49 89 54
+rect 134 49 139 54
+rect 184 49 189 54
+rect 25 40 30 45
+rect 75 40 80 45
+rect 125 40 130 45
+rect 175 40 180 45
+<< metal3 >>
+rect 3 72 8 154
+rect 12 63 17 154
+rect 25 45 30 154
+rect 34 54 39 154
+rect 53 72 58 154
+rect 62 63 67 154
+rect 75 45 80 154
+rect 84 54 89 154
+rect 103 72 108 154
+rect 112 63 117 154
+rect 125 45 130 154
+rect 134 54 139 154
+rect 153 72 158 154
+rect 162 63 167 154
+rect 175 45 180 154
+rect 184 54 189 154
+use sumcell  Xs3
+timestamp 1794655711
+transform 1 0 150 0 1 0
+box 0 -3 50 150
+use sumcell  Xs2
+timestamp 1794655711
+transform 1 0 100 0 1 0
+box 0 -3 50 150
+use sumcell  Xs1
+timestamp 1794655711
+transform 1 0 50 0 1 0
+box 0 -3 50 150
+use sumcell  Xs0
+timestamp 1794655711
+transform 1 0 0 0 1 0
+box 0 -3 50 150
+<< labels >>
+rlabel metal2 12 154 17 159 0 c0b
+port 1 nsew
+rlabel metal2 62 154 67 159 0 c1b
+port 2 nsew
+rlabel metal2 112 154 117 159 0 c2b
+port 3 nsew
+rlabel metal2 162 154 167 159 0 c3b
+port 4 nsew
+rlabel metal2 3 154 8 159 0 p0
+port 5 nsew
+rlabel metal2 53 154 58 159 0 p1
+port 6 nsew
+rlabel metal2 103 154 108 159 0 p2
+port 7 nsew
+rlabel metal2 153 154 158 159 0 p3
+port 8 nsew
+rlabel metal2 25 154 30 159 0 pb0
+port 9 nsew
+rlabel metal2 75 154 80 159 0 pb1
+port 10 nsew
+rlabel metal2 125 154 130 159 0 pb2
+port 11 nsew
+rlabel metal2 175 154 180 159 0 pb3
+port 12 nsew
+rlabel metal2 34 154 39 159 0 s0
+port 13 nsew
+rlabel metal2 84 154 89 159 0 s1
+port 14 nsew
+rlabel metal2 134 154 139 159 0 s2
+port 15 nsew
+rlabel metal2 184 154 189 159 0 s3
+port 16 nsew
+rlabel metal1 0 0 200 6 0 gnd
+port 17 nsew
+rlabel metal1 0 141 200 147 0 vdd
+port 18 nsew
+<< end >>

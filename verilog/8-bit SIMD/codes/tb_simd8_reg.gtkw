@@ -1,0 +1,61 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Fri Nov 13 13:19:58 2026
+[*]
+[dumpfile] "/home/lightshadow/Desktop/Course_project_VLSI/verilog/8-bit CLA/tb_simd8_reg.vcd"
+[dumpfile_mtime] "Fri Nov 13 13:15:36 2026"
+[dumpfile_size] 4532
+[savefile] "/home/lightshadow/Desktop/Course_project_VLSI/verilog/8-bit CLA/tb_simd8_reg.gtkw"
+[timestart] 0
+[size] 1464 868
+[pos] -27 -24
+*-14.926697 63300 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 278
+[signals_width] 94
+[sst_expanded] 1
+[sst_vpaned_height] 250
+@800024
+tb_simd8_reg.a[7:0]
+@28
+(0)tb_simd8_reg.a[7:0]
+(1)tb_simd8_reg.a[7:0]
+(2)tb_simd8_reg.a[7:0]
+(3)tb_simd8_reg.a[7:0]
+(4)tb_simd8_reg.a[7:0]
+(5)tb_simd8_reg.a[7:0]
+(6)tb_simd8_reg.a[7:0]
+(7)tb_simd8_reg.a[7:0]
+@1001204
+-group_end
+@800024
+tb_simd8_reg.b[7:0]
+@28
+(0)tb_simd8_reg.b[7:0]
+(1)tb_simd8_reg.b[7:0]
+(2)tb_simd8_reg.b[7:0]
+(3)tb_simd8_reg.b[7:0]
+(4)tb_simd8_reg.b[7:0]
+(5)tb_simd8_reg.b[7:0]
+(6)tb_simd8_reg.b[7:0]
+(7)tb_simd8_reg.b[7:0]
+@1001204
+-group_end
+@29
+tb_simd8_reg.cin
+@800024
+tb_simd8_reg.sum[7:0]
+@28
+(0)tb_simd8_reg.sum[7:0]
+(1)tb_simd8_reg.sum[7:0]
+(2)tb_simd8_reg.sum[7:0]
+(3)tb_simd8_reg.sum[7:0]
+(4)tb_simd8_reg.sum[7:0]
+(5)tb_simd8_reg.sum[7:0]
+(6)tb_simd8_reg.sum[7:0]
+(7)tb_simd8_reg.sum[7:0]
+@1001204
+-group_end
+@28
+tb_simd8_reg.cout
+[pattern_trace] 1
+[pattern_trace] 0

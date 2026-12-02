@@ -1,0 +1,38 @@
+* handout vector: A=1111 B=0000, c0 0->1 then 1->0
+.include TSMC_180nm.txt
+.include cells.lib
+Vdd vdd gnd 1.8
+Va0 a0 gnd 1.8
+Va1 a1 gnd 1.8
+Va2 a2 gnd 1.8
+Va3 a3 gnd 1.8
+Vb0 b0 gnd 0
+Vb1 b1 gnd 0
+Vb2 b2 gnd 0
+Vb3 b3 gnd 0
+Vc cin gnd pulse(1.8 0 1n 40p 40p 1.5n 3n)
+Xdrv cin c0 inv wn=20 wp=40
+Xadd a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2 s3 c4b cla4
+* 20/10 inverter load on each output
+Xl0 s0 l0 inv
+Xl1 s1 l1 inv
+Xl2 s2 l2 inv
+Xl3 s3 l3 inv
+Xl4 c4b l4 inv
+.tran 1p 4.5n
+.meas tran r_s0 trig v(c0) val=0.9 rise=1 targ v(s0) val=0.9 fall=1
+.meas tran r_s1 trig v(c0) val=0.9 rise=1 targ v(s1) val=0.9 fall=1
+.meas tran r_s2 trig v(c0) val=0.9 rise=1 targ v(s2) val=0.9 fall=1
+.meas tran r_s3 trig v(c0) val=0.9 rise=1 targ v(s3) val=0.9 fall=1
+.meas tran r_c4b trig v(c0) val=0.9 rise=1 targ v(c4b) val=0.9 fall=1
+.meas tran f_s0 trig v(c0) val=0.9 fall=1 targ v(s0) val=0.9 rise=1
+.meas tran f_s1 trig v(c0) val=0.9 fall=1 targ v(s1) val=0.9 rise=1
+.meas tran f_s2 trig v(c0) val=0.9 fall=1 targ v(s2) val=0.9 rise=1
+.meas tran f_s3 trig v(c0) val=0.9 fall=1 targ v(s3) val=0.9 rise=1
+.meas tran f_c4b trig v(c0) val=0.9 fall=1 targ v(c4b) val=0.9 rise=1
+.control
+run
+set curplottitle=Mohammad-2025112002-PartI-item9-pdfvector
+plot v(c0) v(s0)+2 v(s1)+4 v(s2)+6 v(s3)+8 v(c4b)+10
+.endc
+.end

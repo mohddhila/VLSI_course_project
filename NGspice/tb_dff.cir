@@ -1,0 +1,20 @@
+* TSPC D flip-flop, clock to Q
+.include TSMC_180nm.txt
+.include cells.lib
+Vdd vdd gnd 1.8
+Vclk clk gnd pulse(0 1.8 1n 50p 50p 0.95n 2n)
+Vd din gnd pwl(0 0 0.3n 0 0.35n 1.8 4.3n 1.8 4.35n 0)
+Xb1 din d1 inv
+Xb2 d1 d inv
+Xff d clk q dff
+* load = one pg_bit
+Xld q vdd gb tb pb p pg_bit
+.tran 1p 9n
+.meas tran tcq_rise trig v(clk) val=0.9 rise=1 targ v(q) val=0.9 rise=1
+.meas tran tcq_fall trig v(clk) val=0.9 rise=3 targ v(q) val=0.9 fall=1
+.control
+run
+set curplottitle=Mohammad-2025112002-PartI-item4-DFF
+plot v(clk) v(d)+2 v(q)+4
+.endc
+.end

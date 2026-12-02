@@ -1,0 +1,25 @@
+* full circuit - worst case: A=10 B=9 cin=0 -> A=5 B=8 cin=1
+.include TSMC_180nm.txt
+.include cla4_full_post.sp
+Vdd vdd 0 1.8
+X1 a0 a1 a2 a3 b0 b1 b2 b3 cin clk s0 s1 s2 s3 cout sc0 sc1 sc2 sc3 c4b aq0 aq1 aq2 aq3 bq0 bq1 bq2 bq3 c0q c4bq gnd vdd cla4_full
+Va0 a0 0 PWL(0 0 3.5n 0 3.52n 1.8)
+Vb0 b0 0 PWL(0 1.8 3.5n 1.8 3.52n 0)
+Va1 a1 0 PWL(0 1.8 3.5n 1.8 3.52n 0)
+Vb1 b1 0 PWL(0 0)
+Va2 a2 0 PWL(0 0 3.5n 0 3.52n 1.8)
+Vb2 b2 0 PWL(0 0)
+Va3 a3 0 PWL(0 1.8 3.5n 1.8 3.52n 0)
+Vb3 b3 0 PWL(0 1.8)
+Vc cin 0 PWL(0 0 3.5n 0 3.52n 1.8)
+Vclk clk 0 PULSE(0 1.8 0.49n 20p 20p 0.98n 2n)
+.tran 2p 6.4n
+.control
+run
+meas tran tpd TRIG v(aq3) VAL=0.9 TD=4.45n CROSS=1 TARG v(sc1) VAL=0.9 TD=4.5n CROSS=LAST
+meas tran clk_to_sum TRIG v(clk) VAL=0.9 TD=4.4n RISE=1 TARG v(sc1) VAL=0.9 TD=4.5n CROSS=LAST
+meas tran clk_to_q TRIG v(clk) VAL=0.9 TD=4.4n RISE=1 TARG v(aq3) VAL=0.9 TD=4.45n CROSS=1
+set curplottitle="Mohammad-2025112002-PartI-Q6-Q9-worst-delay-post-layout"
+plot v(clk)+10 v(aq3)+8 v(sc0)+6 v(sc1)+4 v(sc2)+2 v(sc3) xlimit 4.30n 6.40n
+.endc
+.end

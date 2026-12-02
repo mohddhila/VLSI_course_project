@@ -1,0 +1,33 @@
+* worst case for the core: A=1001 -> 1011, B=1101, c0=0 (only a1 changes)
+.include TSMC_180nm.txt
+.include cells.lib
+Vdd vdd gnd 1.8
+Va0 a0 gnd 1.8
+Va2 a2 gnd 0
+Va3 a3 gnd 1.8
+Vb0 b0 gnd 1.8
+Vb1 b1 gnd 0
+Vb2 b2 gnd 1.8
+Vb3 b3 gnd 1.8
+Vc0 c0 gnd 0
+Va1 a1in gnd pulse(1.8 0 1n 40p 40p 1.5n 3n)
+Xdrv a1in a1 inv wn=20 wp=40
+Xadd a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2 s3 c4b cla4
+Xl0 s0 l0 inv
+Xl1 s1 l1 inv
+Xl2 s2 l2 inv
+Xl3 s3 l3 inv
+Xl4 c4b l4 inv
+.tran 1p 4.5n
+.meas tran rise_s1 trig v(a1) val=0.9 rise=1 targ v(s1) val=0.9 fall=1
+.meas tran rise_s2 trig v(a1) val=0.9 rise=1 targ v(s2) val=0.9 fall=1
+.meas tran rise_s3 trig v(a1) val=0.9 rise=1 targ v(s3) val=0.9 rise=1
+.meas tran fall_s1 trig v(a1) val=0.9 fall=1 targ v(s1) val=0.9 rise=1
+.meas tran fall_s2 trig v(a1) val=0.9 fall=1 targ v(s2) val=0.9 rise=1
+.meas tran fall_s3 trig v(a1) val=0.9 fall=1 targ v(s3) val=0.9 fall=1
+.control
+run
+set curplottitle=Mohammad-2025112002-PartI-worst-case
+plot v(a1) v(s1)+2 v(s2)+4 v(s3)+6
+.endc
+.end

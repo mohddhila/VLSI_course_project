@@ -1,0 +1,24 @@
+* DFF setup / hold (capturing a 0 is the slow case)
+* setup: MODE=0, lower TSU until tcq grows by 10%
+* hold:  MODE=1, lower TH until Q is wrong
+.include TSMC_180nm.txt
+.include cells.lib
+.param TSU=80p
+.param TH=20p
+.param MODE=0
+.param TD={MODE==0 ? 3.025n-TSU : 3.025n+TH}
+Vdd vdd gnd 1.8
+Vclk clk gnd pulse(0 1.8 1n 50p 50p 0.95n 2n)
+Vd d gnd pwl(0 1.8 1.5n 1.8 1.52n {MODE==0 ? 1.8 : 0} {TD-10p} {MODE==0 ? 1.8 : 0} {TD+10p} {MODE==0 ? 0 : 1.8})
+Xff d clk q dff
+Xld q vdd gb tb pb p pg_bit
+.tran 1p 4.4n
+.meas tran d_to_clk trig v(d) val=0.9 cross=last targ v(clk) val=0.9 rise=2
+.meas tran tcq trig v(clk) val=0.9 rise=2 targ v(q) val=0.9 fall=1
+.meas tran q_end find v(q) at=3.9n
+.control
+run
+set curplottitle=Mohammad-2025112002-PartI-item4-setup-hold
+plot v(clk) v(d)+2 v(q)+4
+.endc
+.end

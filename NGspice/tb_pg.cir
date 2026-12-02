@@ -1,0 +1,26 @@
+* P/G cell (one bit), all 4 input combinations
+.include TSMC_180nm.txt
+.include cells.lib
+Vdd vdd gnd 1.8
+Va a gnd pulse(0 1.8 2n 50p 50p 1.95n 4n)
+Vb b gnd pulse(0 1.8 1n 50p 50p 0.95n 2n)
+Xpg a b gb tb pb p pg_bit
+.tran 2p 4n
+.meas tran gb_00 find v(gb) at=0.9n
+.meas tran tb_00 find v(tb) at=0.9n
+.meas tran p_00  find v(p)  at=0.9n
+.meas tran gb_01 find v(gb) at=1.9n
+.meas tran tb_01 find v(tb) at=1.9n
+.meas tran p_01  find v(p)  at=1.9n
+.meas tran gb_10 find v(gb) at=2.9n
+.meas tran tb_10 find v(tb) at=2.9n
+.meas tran p_10  find v(p)  at=2.9n
+.meas tran gb_11 find v(gb) at=3.9n
+.meas tran tb_11 find v(tb) at=3.9n
+.meas tran p_11  find v(p)  at=3.9n
+.control
+run
+set curplottitle=Mohammad-2025112002-PartI-item3-PG
+plot v(a) v(b)+2 v(gb)+4 v(tb)+6 v(pb)+8 v(p)+10
+.endc
+.end

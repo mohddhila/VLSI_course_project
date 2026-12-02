@@ -1,0 +1,75 @@
+* CLA core without flip-flops, 8 vectors (2 ns each)
+* carry out is inverted (c4b)
+.include TSMC_180nm.txt
+.include cells.lib
+Vdd vdd gnd 1.8
+Va0 a0 gnd pwl(0 0.0 2n 0.0 2.05n 1.8)
+Va1 a1 gnd pwl(0 0.0 2n 0.0 2.05n 1.8 8n 1.8 8.05n 0.0 12n 0.0 12.05n 1.8)
+Va2 a2 gnd pwl(0 0.0 2n 0.0 2.05n 1.8 8n 1.8 8.05n 0.0 10n 0.0 10.05n 1.8 14n 1.8 14.05n 0.0)
+Va3 a3 gnd pwl(0 0.0 4n 0.0 4.05n 1.8 10n 1.8 10.05n 0.0 12n 0.0 12.05n 1.8 14n 1.8 14.05n 0.0)
+Vb0 b0 gnd pwl(0 0.0 2n 0.0 2.05n 1.8 4n 1.8 4.05n 0.0 12n 0.0 12.05n 1.8 14n 1.8 14.05n 0.0)
+Vb1 b1 gnd pwl(0 0.0 10n 0.0 10.05n 1.8 14n 1.8 14.05n 0.0)
+Vb2 b2 gnd pwl(0 0.0 2n 0.0 2.05n 1.8 4n 1.8 4.05n 0.0 12n 0.0 12.05n 1.8)
+Vb3 b3 gnd pwl(0 0.0 8n 0.0 8.05n 1.8)
+Vc0 c0 gnd pwl(0 0.0 6n 0.0 6.05n 1.8 8n 1.8 8.05n 0.0 10n 0.0 10.05n 1.8 14n 1.8 14.05n 0.0)
+Xadd a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2 s3 c4b cla4
+Xl0 s0 l0 inv
+Xl1 s1 l1 inv
+Xl2 s2 l2 inv
+Xl3 s3 l3 inv
+Xl4 c4b l4 inv
+.tran 5p 16n
+* vector 1: A=0000 B=0000 C0=0  ->  c4=0 sum=0000
+.meas tran v1_s0_exp0 find v(s0) at=1.9n
+.meas tran v1_s1_exp0 find v(s1) at=1.9n
+.meas tran v1_s2_exp0 find v(s2) at=1.9n
+.meas tran v1_s3_exp0 find v(s3) at=1.9n
+.meas tran v1_c4b_exp1 find v(c4b) at=1.9n
+* vector 2: A=0111 B=0101 C0=0  ->  c4=0 sum=1100
+.meas tran v2_s0_exp0 find v(s0) at=3.9n
+.meas tran v2_s1_exp0 find v(s1) at=3.9n
+.meas tran v2_s2_exp1 find v(s2) at=3.9n
+.meas tran v2_s3_exp1 find v(s3) at=3.9n
+.meas tran v2_c4b_exp1 find v(c4b) at=3.9n
+* vector 3: A=1111 B=0000 C0=0  ->  c4=0 sum=1111
+.meas tran v3_s0_exp1 find v(s0) at=5.9n
+.meas tran v3_s1_exp1 find v(s1) at=5.9n
+.meas tran v3_s2_exp1 find v(s2) at=5.9n
+.meas tran v3_s3_exp1 find v(s3) at=5.9n
+.meas tran v3_c4b_exp1 find v(c4b) at=5.9n
+* vector 4: A=1111 B=0000 C0=1  ->  c4=1 sum=0000
+.meas tran v4_s0_exp0 find v(s0) at=7.9n
+.meas tran v4_s1_exp0 find v(s1) at=7.9n
+.meas tran v4_s2_exp0 find v(s2) at=7.9n
+.meas tran v4_s3_exp0 find v(s3) at=7.9n
+.meas tran v4_c4b_exp0 find v(c4b) at=7.9n
+* vector 5: A=1001 B=1000 C0=0  ->  c4=1 sum=0001
+.meas tran v5_s0_exp1 find v(s0) at=9.9n
+.meas tran v5_s1_exp0 find v(s1) at=9.9n
+.meas tran v5_s2_exp0 find v(s2) at=9.9n
+.meas tran v5_s3_exp0 find v(s3) at=9.9n
+.meas tran v5_c4b_exp0 find v(c4b) at=9.9n
+* vector 6: A=0101 B=1010 C0=1  ->  c4=1 sum=0000
+.meas tran v6_s0_exp0 find v(s0) at=11.9n
+.meas tran v6_s1_exp0 find v(s1) at=11.9n
+.meas tran v6_s2_exp0 find v(s2) at=11.9n
+.meas tran v6_s3_exp0 find v(s3) at=11.9n
+.meas tran v6_c4b_exp0 find v(c4b) at=11.9n
+* vector 7: A=1111 B=1111 C0=1  ->  c4=1 sum=1111
+.meas tran v7_s0_exp1 find v(s0) at=13.9n
+.meas tran v7_s1_exp1 find v(s1) at=13.9n
+.meas tran v7_s2_exp1 find v(s2) at=13.9n
+.meas tran v7_s3_exp1 find v(s3) at=13.9n
+.meas tran v7_c4b_exp0 find v(c4b) at=13.9n
+* vector 8: A=0011 B=1100 C0=0  ->  c4=0 sum=1111
+.meas tran v8_s0_exp1 find v(s0) at=15.9n
+.meas tran v8_s1_exp1 find v(s1) at=15.9n
+.meas tran v8_s2_exp1 find v(s2) at=15.9n
+.meas tran v8_s3_exp1 find v(s3) at=15.9n
+.meas tran v8_c4b_exp1 find v(c4b) at=15.9n
+.control
+run
+set curplottitle=Mohammad-2025112002-PartI-item3-adder
+plot v(s0) v(s1)+2 v(s2)+4 v(s3)+6 v(c4b)+8
+.endc
+.end

@@ -1,0 +1,59 @@
+* full circuit after layout (cla4_full_post.sp, extracted from cla4_full.mag)
+* clock period = T (870p passes, 860p fails)
+.include TSMC_180nm.txt
+.include cla4_full_post.sp
+.param T=1n
+.param T0=1n
+Vdd vdd 0 1.8
+Vclk clk 0 pulse(0 1.8 {T0-25p} 50p 50p {T/2-50p} {T})
+Va0 a0 0 pwl(0 1.8 {T0+1.5*T-20p} 1.8 {T0+1.5*T+20p} 0.0 {T0+2.5*T-20p} 0.0 {T0+2.5*T+20p} 1.8 {T0+4.5*T-20p} 1.8 {T0+4.5*T+20p} 0.0)
+Va1 a1 0 pwl(0 1.8 {T0+2.5*T-20p} 1.8 {T0+2.5*T+20p} 0.0)
+Va2 a2 0 pwl(0 1.8 {T0+1.5*T-20p} 1.8 {T0+1.5*T+20p} 0.0 {T0+2.5*T-20p} 0.0 {T0+2.5*T+20p} 1.8 {T0+3.5*T-20p} 1.8 {T0+3.5*T+20p} 0.0)
+Va3 a3 0 pwl(0 0.0 {T0+0.5*T-20p} 0.0 {T0+0.5*T+20p} 1.8 {T0+2.5*T-20p} 1.8 {T0+2.5*T+20p} 0.0 {T0+3.5*T-20p} 0.0 {T0+3.5*T+20p} 1.8 {T0+4.5*T-20p} 1.8 {T0+4.5*T+20p} 0.0)
+Vb0 b0 0 pwl(0 1.8 {T0+0.5*T-20p} 1.8 {T0+0.5*T+20p} 0.0 {T0+1.5*T-20p} 0.0 {T0+1.5*T+20p} 1.8 {T0+2.5*T-20p} 1.8 {T0+2.5*T+20p} 0.0)
+Vb1 b1 0 pwl(0 0.0)
+Vb2 b2 0 pwl(0 1.8 {T0+0.5*T-20p} 1.8 {T0+0.5*T+20p} 0.0)
+Vb3 b3 0 pwl(0 0.0 {T0+1.5*T-20p} 0.0 {T0+1.5*T+20p} 1.8 {T0+4.5*T-20p} 1.8 {T0+4.5*T+20p} 0.0)
+Vcin cin 0 pwl(0 0.0 {T0+0.5*T-20p} 0.0 {T0+0.5*T+20p} 1.8 {T0+1.5*T-20p} 1.8 {T0+1.5*T+20p} 0.0 {T0+2.5*T-20p} 0.0 {T0+2.5*T+20p} 1.8 {T0+3.5*T-20p} 1.8 {T0+3.5*T+20p} 0.0)
+* input DFFs, adder, output DFFs and the 20/10 load inverters are all inside the layout
+X1 a0 a1 a2 a3 b0 b1 b2 b3 cin clk s0 s1 s2 s3 cout sc0 sc1 sc2 sc3 c4b aq0 aq1 aq2 aq3 bq0 bq1 bq2 bq3 c0q c4bq gnd vdd cla4_full
+.tran 2p {T0+6.4*T}
+* edge 1: A=0111 B=0101 cin=0  -> 0 1100
+.meas tran chk1_s0_exp0 find v(s0) at={T0+1.8*T}
+.meas tran chk1_s1_exp0 find v(s1) at={T0+1.8*T}
+.meas tran chk1_s2_exp1 find v(s2) at={T0+1.8*T}
+.meas tran chk1_s3_exp1 find v(s3) at={T0+1.8*T}
+.meas tran chk1_cout_exp0 find v(cout) at={T0+1.8*T}
+* edge 2: A=1111 B=0000 cin=1  -> 1 0000
+.meas tran chk2_s0_exp0 find v(s0) at={T0+2.8*T}
+.meas tran chk2_s1_exp0 find v(s1) at={T0+2.8*T}
+.meas tran chk2_s2_exp0 find v(s2) at={T0+2.8*T}
+.meas tran chk2_s3_exp0 find v(s3) at={T0+2.8*T}
+.meas tran chk2_cout_exp1 find v(cout) at={T0+2.8*T}
+* edge 3: A=1010 B=1001 cin=0  -> 1 0011
+.meas tran chk3_s0_exp1 find v(s0) at={T0+3.8*T}
+.meas tran chk3_s1_exp1 find v(s1) at={T0+3.8*T}
+.meas tran chk3_s2_exp0 find v(s2) at={T0+3.8*T}
+.meas tran chk3_s3_exp0 find v(s3) at={T0+3.8*T}
+.meas tran chk3_cout_exp1 find v(cout) at={T0+3.8*T}
+* edge 4: A=0101 B=1000 cin=1  -> 0 1110
+.meas tran chk4_s0_exp0 find v(s0) at={T0+4.8*T}
+.meas tran chk4_s1_exp1 find v(s1) at={T0+4.8*T}
+.meas tran chk4_s2_exp1 find v(s2) at={T0+4.8*T}
+.meas tran chk4_s3_exp1 find v(s3) at={T0+4.8*T}
+.meas tran chk4_cout_exp0 find v(cout) at={T0+4.8*T}
+* edge 5: A=1001 B=1000 cin=0  -> 1 0001
+.meas tran chk5_s0_exp1 find v(s0) at={T0+5.8*T}
+.meas tran chk5_s1_exp0 find v(s1) at={T0+5.8*T}
+.meas tran chk5_s2_exp0 find v(s2) at={T0+5.8*T}
+.meas tran chk5_s3_exp0 find v(s3) at={T0+5.8*T}
+.meas tran chk5_cout_exp1 find v(cout) at={T0+5.8*T}
+.meas tran iavg avg i(Vdd) from={T0+T} to={T0+5*T}
+* average power
+.meas tran pavg param='-iavg*1.8'
+.control
+run
+set curplottitle=Mohammad-2025112002-PartI-item8-full-post-layout
+plot v(clk) v(s0)+2 v(s1)+4 v(s2)+6 v(s3)+8 v(cout)+10
+.endc
+.end

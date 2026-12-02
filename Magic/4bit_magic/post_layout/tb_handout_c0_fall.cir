@@ -1,0 +1,27 @@
+* full circuit - handout vector A=1111 B=0000, c0 1->0
+.include TSMC_180nm.txt
+.include cla4_full_post.sp
+Vdd vdd 0 1.8
+X1 a0 a1 a2 a3 b0 b1 b2 b3 cin clk s0 s1 s2 s3 cout sc0 sc1 sc2 sc3 c4b aq0 aq1 aq2 aq3 bq0 bq1 bq2 bq3 c0q c4bq gnd vdd cla4_full
+Va0 a0 0 PWL(0 1.8)
+Vb0 b0 0 PWL(0 0)
+Va1 a1 0 PWL(0 1.8)
+Vb1 b1 0 PWL(0 0)
+Va2 a2 0 PWL(0 1.8)
+Vb2 b2 0 PWL(0 0)
+Va3 a3 0 PWL(0 1.8)
+Vb3 b3 0 PWL(0 0)
+Vc cin 0 PWL(0 1.8 3.5n 1.8 3.52n 0)
+Vclk clk 0 PULSE(0 1.8 0.49n 20p 20p 0.98n 2n)
+.tran 2p 6.4n
+.control
+run
+meas tran d_sc0 TRIG v(c0q) VAL=0.9 TD=4.45n CROSS=1 TARG v(sc0) VAL=0.9 TD=4.5n CROSS=LAST
+meas tran d_sc1 TRIG v(c0q) VAL=0.9 TD=4.45n CROSS=1 TARG v(sc1) VAL=0.9 TD=4.5n CROSS=LAST
+meas tran d_sc2 TRIG v(c0q) VAL=0.9 TD=4.45n CROSS=1 TARG v(sc2) VAL=0.9 TD=4.5n CROSS=LAST
+meas tran d_sc3 TRIG v(c0q) VAL=0.9 TD=4.45n CROSS=1 TARG v(sc3) VAL=0.9 TD=4.5n CROSS=LAST
+meas tran d_c4b TRIG v(c0q) VAL=0.9 TD=4.45n CROSS=1 TARG v(c4b) VAL=0.9 TD=4.5n CROSS=LAST
+set curplottitle="Mohammad-2025112002-PartI-Q9-handout-c0-1to0-post-layout"
+plot v(c0q)+10 v(sc0)+8 v(sc1)+6 v(sc2)+4 v(sc3)+2 v(c4b) xlimit 4.30n 5.30n
+.endc
+.end
